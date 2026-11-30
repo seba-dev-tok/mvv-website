@@ -116,4 +116,13 @@ const actions = defineCollection({
   ]),
 });
 
-export const collections = { publications, featured, actions };
+const articles = defineCollection({
+  loader: glob({ base: './src/content/articles', pattern: '*.md' }),
+  schema: z.object({
+    publication: reference('publications'),
+    locale: z.enum(['fr', 'ja']),
+    layout: z.enum(['city', 'energy']),
+  }),
+});
+
+export const collections = { publications, featured, actions, articles };

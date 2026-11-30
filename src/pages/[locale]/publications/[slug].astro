@@ -1,0 +1,50 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import SiteLayout from '../../../components/SiteLayout.astro';
+import '../../../styles/city-article.css';
+import '../../../styles/energy-article.css';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+
+  return articles.map((entry) => {
+    const { publication, locale } = entry.data;
+    const path = `publications/${publication.id}/`;
+    const alternateUrls = {
+      fr: getRelativeLocaleUrl('fr', path),
+      ja: articles.some(({ data }) => data.locale === 'ja' && data.publication.id === publication.id)
+        ? getRelativeLocaleUrl('ja', path)
+        : `${getRelativeLocaleUrl('ja')}#publications`,
+    };
+
+    return { params: { locale, slug: publication.id }, props: { entry, path, alternateUrls } };
+  });
+}
+
+const { entry, path, alternateUrls } = Astro.props;
+const { locale, layout } = entry.data;
+const publication = await getEntry(entry.data.publication);
+const { Content } = await render(entry);
+---
+
+<SiteLayout locale={locale} path={path} alternateUrls={alternateUrls} title={publication.data[locale].title}>
+  <article class={`${layout}-article`}>
+    <Content />
+  </article>
+</SiteLayout>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.city-article .toc details');
+  if (menu) {
+    const narrow = matchMedia('(max-width: 760px)');
+    const sync = () => { menu.open = !narrow.matches; };
+    narrow.addEventListener('change', sync);
+    sync();
+    menu.addEventListener('click', (event) => {
+      if (narrow.matches && event.target instanceof Element && event.target.closest('a[href^="#"]')) {
+        menu.open = false;
+      }
+    });
+  }
+</script>

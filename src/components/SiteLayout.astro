@@ -11,11 +11,12 @@ import SiteFooter from './SiteFooter.astro';
 
 interface Props {
   locale: 'fr' | 'ja';
-  path?: 'actions/';
+  path?: string;
+  alternateUrls?: Partial<Record<'fr' | 'ja', string>>;
   title?: string;
 }
 
-const { locale, path, title } = Astro.props;
+const { locale, path, alternateUrls, title } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,11 +25,14 @@ const { locale, path, title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · ${site.name}` : site.name}</title>
-    {site.languages.map(({ locale }) => <link rel="alternate" hreflang={locale} href={getRelativeLocaleUrl(locale, path)} />)}
-    <link rel="alternate" hreflang="x-default" href={getRelativeLocaleUrl('fr', path)} />
+    {site.languages.map(({ locale }) => {
+      const href = alternateUrls?.[locale] ?? getRelativeLocaleUrl(locale, path);
+      return !href.includes('#') && <link rel="alternate" hreflang={locale} href={href} />;
+    })}
+    <link rel="alternate" hreflang="x-default" href={alternateUrls?.fr ?? getRelativeLocaleUrl('fr', path)} />
   </head>
   <body>
-    <SiteHeader locale={locale} path={path} />
+    <SiteHeader locale={locale} path={path} alternateUrls={alternateUrls} />
     <main><slot /></main>
     <SiteFooter locale={locale} path={path} />
   </body>
