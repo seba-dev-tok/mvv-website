@@ -6,7 +6,7 @@ layout: city
 
 <header class="city-hero">
     <div class="wrap">
-      <a class="back" href="/fr/#publications">← Publications</a> <a class="city-pdf" href="/pdf/MVV2026_La_Ville_de_Demain_au_Japon_FINAL.pdf">Lire le PDF</a>
+      <a class="back" href="/fr/#publications">← Publications</a>
           <p class="eyebrow">Septembre 2026 – ARTICLE 2 · Comité Mieux Vivre en Ville, CCE Japon</p>
           <h1>La Ville de Demain au Japon : <span>Entre Espaces Physiques et Numériques</span></h1>
       <aside class="experts" aria-label="Experts">

@@ -4,6 +4,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import SiteLayout from '../../../components/SiteLayout.astro';
 import '../../../styles/city-article.css';
 import '../../../styles/energy-article.css';
+import '../../../styles/article-portraits.css';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
