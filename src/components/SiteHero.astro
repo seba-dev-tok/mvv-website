@@ -126,10 +126,30 @@ const slides = [
     let paused = motion.matches;
     let timer: number | undefined;
 
+    const fitTitle = () => {
+      const title = slides[current]?.querySelector('h2');
+      if (!title?.clientWidth) return;
+
+      title.style.removeProperty('font-size');
+      const fits = () => title.getBoundingClientRect().height <= 2 * parseFloat(getComputedStyle(title).lineHeight) + 0.05;
+      if (fits()) return;
+
+      let low = 0;
+      let high = parseFloat(getComputedStyle(title).fontSize);
+      while (high - low > 0.1) {
+        const size = (low + high) / 2;
+        title.style.fontSize = `${size}px`;
+        if (fits()) low = size;
+        else high = size;
+      }
+      title.style.fontSize = `${low}px`;
+    };
+
     const select = (index: number) => {
       current = index;
       slides.forEach((slide, position) => { slide.hidden = position !== index; });
       buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+      fitTitle();
     };
 
     const schedule = () => {
@@ -150,6 +170,16 @@ const slides = [
       rotation.setAttribute('aria-label', (paused ? rotation.dataset.resume : rotation.dataset.pause) ?? '');
       schedule();
     };
+
+    let lastWidth = content.clientWidth;
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width === lastWidth) return;
+      lastWidth = entry.contentRect.width;
+      fitTitle();
+    }).observe(content);
+    document.fonts.ready.then(fitTitle);
+    document.fonts.addEventListener('loadingdone', fitTitle);
+    fitTitle();
 
     if (slides.length > 1) {
       controls.hidden = false;
