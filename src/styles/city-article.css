@@ -17,7 +17,6 @@
   .city-hero { background: linear-gradient(120deg, var(--cream) 52%, #eaf0df); }
   .city-hero .wrap { padding-block: 36px 26px; }
   .back { display: inline-block; margin-bottom: 17px; font-weight: 700; }
-  .city-pdf { margin-inline-start: 14px; font-weight: 700; }
   h1 {
     font: 650 clamp(39px, 4.6vw, 62px)/1.04 var(--heading);
     letter-spacing: -.035em;
@@ -43,8 +42,7 @@
   }
   .experts > .eyebrow { grid-column: 1 / -1; }
   .experts .eyebrow, .experts p { color: #d5e5cc; }
-  .expert { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 16px; }
-  .expert img { aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .expert { display: grid; grid-template-columns: var(--portrait-size) minmax(0, 1fr); align-items: center; gap: 16px; }
   .expert h2 { font: 600 22px/1.1 var(--heading); margin-bottom: 4px; }
   .expert p { font-size: .875rem; margin-top: .2em; }
 

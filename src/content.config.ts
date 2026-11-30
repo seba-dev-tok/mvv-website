@@ -14,6 +14,7 @@ const publications = defineCollection({
   loader: glob({ base: './src/content/publications', pattern: '*.json' }),
   schema: z.object({
     year: z.number().int().min(1900).max(9999),
+    publishedMonth: z.number().int().min(1).max(12).optional(),
     type: z.enum(['article', 'revue', 'rapport', 'compilation', 'session', 'programme']),
     order,
     ...localized(z.object({ title: text, description: text })),
@@ -29,18 +30,10 @@ const publications = defineCollection({
 
 const featured = defineCollection({
   loader: glob({ base: './src/content/featured', pattern: '*.json' }),
-  schema: z.union([
-    z.object({
-      order,
-      publication: reference('publications'),
-      ...localized(z.object({ label: text, date: text, linkLabel: text })),
-    }),
-    z.object({
-      order,
-      ...localized(z.object({ label: text, date: text, title: text, description: text, status: text })),
-      todo: text.optional(),
-    }),
-  ]),
+  schema: z.object({
+    ...localized(z.object({ label: text, date: text, title: text, description: text, status: text })),
+    todo: text.optional(),
+  }),
 });
 
 const copy = z.object(localized(text));

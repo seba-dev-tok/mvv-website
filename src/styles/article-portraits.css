@@ -1,0 +1,17 @@
+:is(.city-article, .energy-article) .experts {
+  --portrait-size: 74px;
+}
+
+:is(.city-article, .energy-article) .expert img {
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  flex: 0 0 var(--portrait-size);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (width <= 560px) {
+  :is(.city-article, .energy-article) .experts {
+    --portrait-size: 58px;
+  }
+}
