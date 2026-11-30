@@ -248,7 +248,7 @@ img { max-width: 100%; }
   white-space: nowrap;
 }
 
-.featured h2 { margin: 10px 0 4px; font: 400 25px/1.15 var(--heading); }
+.featured h2 { margin: 10px 0 4px; font: 400 25px/1.15 var(--heading); overflow-wrap: anywhere; }
 .featured p { min-height: 40px; margin: 0 0 12px; color: #555; font-size: 14px; line-height: 1.45; }
 .featured-link { border-bottom: 2px solid var(--green); padding-bottom: 1px; color: var(--deep); font-size: 14px; font-weight: 600; }
 .featured:lang(ja), .featured h2:lang(ja) { font-family: var(--japanese); }
