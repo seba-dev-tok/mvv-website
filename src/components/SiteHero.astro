@@ -1,4 +1,5 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getCollection, getEntry } from 'astro:content';
 import site from '../content/site.json';
 import ui from '../content/publication-ui.json';
@@ -15,14 +16,48 @@ const covers = site.hero.covers.map(id => {
   if (!publication) throw new Error(`Unknown hero publication: ${id}`);
   return publication.cover;
 });
-const entries = (await getCollection('featured')).sort((a, b) => a.data.order - b.data.order);
-const slides = await Promise.all(entries.map(async ({ data }) => {
-  if (!('publication' in data)) return data[locale];
+const articles = await getCollection('articles');
+const upcoming = await getEntry('featured', 'upcoming');
+const labels = ui[locale];
+const monthAndYear = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-  const entry = await getEntry(data.publication);
-  if (!entry) throw new Error(`Unknown featured publication: ${data.publication.id}`);
-  return { ...data[locale], ...entry.data[locale], href: '#publications' };
-}));
+const published = [...publications].flatMap(([id, publication]) => {
+  const online = articles.find(({ data }) => data.publication.id === id && data.locale === locale)
+    ?? articles.find(({ data }) => data.publication.id === id && data.locale === 'fr');
+  const pdf = locale === 'ja' && publication.pdf_ja ? publication.pdf_ja : publication.pdf_fr;
+  const href = online ? getRelativeLocaleUrl(online.data.locale, `publications/${id}/`) : pdf;
+  if (!href) return [];
+
+  const language = online?.data.locale ?? (locale === 'ja' && publication.pdf_ja ? 'ja' : 'fr');
+  const frenchFallback = locale === 'ja' && language === 'fr';
+  const linkLabel = online
+    ? (frenchFallback ? labels.readArticleFrench : labels.readArticle)
+    : (frenchFallback ? labels.readPdfFrench : labels.readPdf);
+  const { year, publishedMonth } = publication;
+  const localizedDate = publishedMonth
+    ? monthAndYear.format(new Date(Date.UTC(year, publishedMonth - 1, 1)))
+    : String(year);
+
+  return [{
+    ...publication[locale],
+    href,
+    language,
+    linkLabel,
+    date: localizedDate.charAt(0).toLocaleUpperCase(locale) + localizedDate.slice(1),
+    year,
+    month: publishedMonth ?? 0,
+    order: publication.order,
+    type: publication.type,
+  }];
+}).sort((a, b) => b.year - a.year || b.month - a.month || a.order - b.order);
+
+const latest = published[0];
+const recent = published.find(entry => entry !== latest && entry.type === 'article');
+const slides = [
+  ...(latest ? [{ ...latest, label: labels.latest }] : []),
+  ...(recent ? [{ ...recent, label: labels.recent }] : []),
+  upcoming.data[locale],
+];
 ---
 
 <section class="wrap hero" aria-labelledby="hero-title">
@@ -58,7 +93,7 @@ const slides = await Promise.all(entries.map(async ({ data }) => {
             <p>{slide.description}</p>
             <div class="featured-footer">
               {'href' in slide
-                ? <a class="featured-link" href={slide.href}>{slide.linkLabel}</a>
+                ? <a class="featured-link" href={slide.href} hreflang={slide.language}>{slide.linkLabel}</a>
                 : <span class="featured-status">{slide.status}</span>}
             </div>
           </div>
