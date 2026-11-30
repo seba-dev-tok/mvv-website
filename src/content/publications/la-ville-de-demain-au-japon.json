@@ -1,0 +1,19 @@
+{
+  "year": 2026,
+  "type": "article",
+  "order": 0,
+  "fr": {
+    "title": "La Ville de Demain au Japon : Entre Espaces Physiques et Numériques",
+    "description": "Le défi humain de la ville de demain, vu par Dassault Systèmes et Thales."
+  },
+  "ja": {
+    "title": "日本の未来都市：物理空間とデジタル空間の間で",
+    "description": "ダッソー・システムズとタレスが語る、未来都市を人間中心に考えるための課題。"
+  },
+  "pdf_fr": "/pdf/MVV2026_La_Ville_de_Demain_au_Japon_FINAL.pdf",
+  "pdf_ja": null,
+  "pages_fr": 8,
+  "pages_ja": null,
+  "cover": "/images/covers/la-ville-de-demain-au-japon.webp",
+  "cover_source_url": null
+}

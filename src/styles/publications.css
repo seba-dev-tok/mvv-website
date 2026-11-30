@@ -135,3 +135,16 @@
   .publication-card { transition: none; }
   .publication-card:hover { transform: none; }
 }
+
+.publication-read-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: auto;
+}
+
+.publication-read-options .publication-read {
+  margin-top: 0;
+  min-width: 0;
+}

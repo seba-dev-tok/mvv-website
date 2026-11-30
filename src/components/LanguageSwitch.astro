@@ -4,16 +4,17 @@ import site from '../content/site.json';
 
 interface Props {
   locale: 'fr' | 'ja';
-  path?: 'actions/';
+  path?: string;
+  alternateUrls?: Partial<Record<'fr' | 'ja', string>>;
 }
 
-const { locale, path } = Astro.props;
+const { locale, path, alternateUrls } = Astro.props;
 ---
 
 <div class="lang" role="group" aria-label={site.labels.language[locale]}>
   {site.languages.map((language) => (
     <a
-      href={getRelativeLocaleUrl(language.locale, path)}
+      href={alternateUrls?.[language.locale] ?? getRelativeLocaleUrl(language.locale, path)}
       lang={language.locale}
       hreflang={language.locale}
       aria-label={language.name}

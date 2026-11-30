@@ -1,4 +1,5 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getCollection } from 'astro:content';
 import site from '../content/site.json';
 import ui from '../content/publication-ui.json';
@@ -16,6 +17,7 @@ const heading = site.navigation.find(item => item.href === '#publications')![loc
 const publications = (await getCollection('publications'))
   .filter(({ data }) => locale === 'ja' || data.pdf_fr)
   .sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
+const articles = await getCollection('articles');
 const initialCount = Math.min(desktopPageSize, publications.length);
 const icons = {
   article: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',
@@ -49,6 +51,9 @@ const icons = {
       const languages = [data.pdf_fr && copy.languageFr, data.pdf_ja && copy.languageJa];
       const meta = [data.year, copy.types[data.type], pages && copy.pages.replace('{count}', String(pages)), pdf && copy.pdf, ...languages];
       const publication = data[locale];
+      const online = articles.find(({ data }) => data.publication.id === id && data.locale === locale)
+        ?? articles.find(({ data }) => data.publication.id === id && data.locale === 'fr');
+      const onlineFrench = locale === 'ja' && online?.data.locale === 'fr';
       const category = data.type === 'article' || data.type === 'programme' ? data.type : 'revue';
 
       return (
@@ -68,7 +73,12 @@ const icons = {
             <h3>{publication.title}</h3>
             <p>{publication.description}</p>
             {frenchOnly && <div class="publication-note">{copy.frenchOnly} · <span lang="fr">{ui.fr.frenchOnly}</span></div>}
-            {pdf
+            {online ? (
+              <div class="publication-read-options">
+                <a class="publication-read" href={getRelativeLocaleUrl(online.data.locale, `publications/${id}/`)} hreflang={online.data.locale}>{onlineFrench ? copy.readOnlineFrench : copy.readOnline}</a>
+                {pdf && <a class="publication-read" href={pdf} hreflang={japanese ? 'ja' : 'fr'}>{frenchOnly ? copy.readPdfFrench : copy.readPdf}</a>}
+              </div>
+            ) : pdf
               ? <a class="publication-read" href={pdf} hreflang={japanese ? 'ja' : 'fr'}>{frenchOnly ? copy.readFrench : copy.read}</a>
               : <span class="publication-note">{copy.unavailable}</span>}
           </div>
