@@ -7,8 +7,8 @@ const order = z.number().int().nonnegative();
 const localized = <Schema extends z.ZodType>(schema: Schema) => ({ fr: schema, ja: schema });
 
 const pdfPath = z.string().regex(/^\/pdf\/[^/]+\.pdf$/i);
-const pdf = pdfPath.nullable();
-const pages = z.number().int().positive().nullable();
+const pdf = pdfPath.nullable().default(null);
+const pages = z.number().int().positive().nullable().default(null);
 
 const publications = defineCollection({
   loader: glob({ base: './src/content/publications', pattern: '*.json' }),
@@ -22,8 +22,8 @@ const publications = defineCollection({
     pdf_ja: pdf,
     pages_fr: pages,
     pages_ja: pages,
-    cover: z.string().regex(/^\/images\/covers\/[^/]+\.(avif|webp|png|jpe?g)$/i).nullable(),
-    cover_source_url: z.url().nullable(),
+    cover: z.string().regex(/^\/images\/covers\/[^/]+\.(avif|webp|png|jpe?g)$/i).nullable().default(null),
+    cover_source_url: z.url().nullable().default(null),
     todo: text.optional(),
   }),
 });

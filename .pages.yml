@@ -1,0 +1,810 @@
+# Edit French and Japanese values in the same form. Existing content keys match Astro.
+media:
+  - name: images
+    label: Images du site
+    input: public/images
+    output: /images
+    extensions:
+      - png
+      - jpg
+      - jpeg
+      - webp
+      - avif
+  - name: covers
+    label: Couvertures
+    input: public/images/covers
+    output: /images/covers
+    extensions:
+      - png
+      - jpg
+      - jpeg
+      - webp
+      - avif
+  - name: committee-images
+    label: Portraits du comité
+    input: public/images/committee
+    output: /images/committee
+    extensions:
+      - png
+      - jpg
+      - jpeg
+      - webp
+      - avif
+  - name: action-images
+    label: Images des actions
+    input: public/images/actions
+    output: /images/actions
+    extensions:
+      - webp
+  - name: pdfs
+    label: Documents PDF
+    input: public/pdf
+    output: /pdf
+    extensions:
+      - pdf
+components:
+  translation:
+    type: object
+    fields:
+      - {name: fr, type: string, label: Français, required: true}
+      - {name: ja, type: string, label: 日本語, required: true}
+  translated-text:
+    type: object
+    fields:
+      - {name: fr, type: text, label: Français, required: true}
+      - {name: ja, type: text, label: 日本語, required: true}
+  translated-list:
+    type: object
+    fields:
+      - {name: fr, type: string, label: Français, required: true, list: true}
+      - {name: ja, type: string, label: 日本語, required: true, list: true}
+  translated-pair:
+    type: object
+    fields:
+      - {name: fr, type: text, label: Français, required: true, list: {min: 2, max: 2, collapsible: false}}
+      - {name: ja, type: text, label: 日本語, required: true, list: {min: 2, max: 2, collapsible: false}}
+  translated-pdf:
+    type: object
+    fields:
+      - {name: fr, type: file, options: {media: pdfs}, label: PDF français, required: true}
+      - {name: ja, type: file, options: {media: pdfs}, label: PDF japonais, required: true}
+content:
+  - name: publications
+    label: Publications
+    type: collection
+    path: src/content/publications
+    format: json
+    filename: '{primary}.json'
+    subfolders: false
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: fr.title
+      fields:
+        - fr.title
+        - year
+        - type
+      sort:
+        - year
+      search:
+        - fr.title
+        - ja.title
+      default:
+        sort: year
+        order: desc
+    fields:
+      - {name: year, type: number, options: {min: 1900, max: 9999}, label: Année, required: true}
+      - name: publishedMonth
+        type: number
+        options:
+          min: 1
+          max: 12
+        label: Mois de publication
+        description: De 1 à 12. Laisser vide si seule l’année est connue.
+      - name: type
+        type: select
+        options:
+          values:
+            - article
+            - revue
+            - rapport
+            - compilation
+            - session
+            - programme
+        label: Catégorie
+        required: true
+      - {name: order, type: number, options: {min: 0}, label: Ordre à date égale, default: 0, required: true}
+      - name: fr
+        type: object
+        fields:
+          - {name: title, type: string, label: Titre, required: true}
+          - {name: description, type: text, label: Résumé, required: true}
+        label: Français
+        required: true
+      - name: ja
+        type: object
+        fields:
+          - {name: title, type: string, label: Titre, required: true}
+          - {name: description, type: text, label: Résumé, required: true}
+        label: 日本語
+        required: true
+      - {name: pdf_fr, type: file, options: {media: pdfs}, label: PDF français}
+      - {name: pdf_ja, type: file, options: {media: pdfs}, label: PDF japonais}
+      - {name: pages_fr, type: number, options: {min: 1}, label: Nombre de pages en français}
+      - {name: pages_ja, type: number, options: {min: 1}, label: Nombre de pages en japonais}
+      - {name: cover, type: image, options: {media: covers}, label: Couverture}
+      - {name: cover_source_url, type: string, label: URL de la couverture d’origine}
+      - {name: todo, type: text, label: Note interne}
+  - name: articles
+    label: Articles en ligne
+    type: collection
+    path: src/content/articles
+    format: yaml-frontmatter
+    filename:
+      template: '{publication}.{locale}.md'
+      field: create
+    subfolders: false
+    operations:
+      rename: false
+      delete: false
+    description: Un fichier par langue. Le corps contient le HTML de l’article.
+    fields:
+      - name: publication
+        type: string
+        label: Identifiant de la publication
+        description: Nom du fichier de la publication sans .json.
+        required: true
+      - {name: locale, type: select, options: {values: [fr, ja]}, label: Langue, required: true}
+      - {name: layout, type: select, options: {values: [city, energy]}, label: Gabarit, required: true}
+      - {name: body, type: code, label: Corps HTML, options: {format: html}, required: true}
+  - name: committee
+    label: Comité de pilotage
+    type: file
+    path: src/content/committee.json
+    operations:
+      delete: false
+    fields:
+      - {name: label, component: translation, label: Libellé, required: true}
+      - {name: heading, component: translation, label: Titre de section, required: true}
+      - {name: highlight, component: translation, label: Highlight, required: true}
+      - name: members
+        type: object
+        fields:
+          - {name: name, type: string, label: Name, required: true}
+          - {name: role, component: translation, label: Role, required: true}
+          - {name: company, component: translation, label: Company, required: true}
+          - {name: photo, type: image, options: {media: committee-images}, label: Photo, required: true}
+          - {name: width, type: number, options: {min: 1}, label: Largeur en pixels, required: true}
+          - {name: height, type: number, options: {min: 1}, label: Hauteur en pixels, required: true}
+          - {name: highlighted, type: boolean, label: Mettre en avant, required: true}
+          - {name: linkedin, type: string, label: Profil LinkedIn, required: true}
+          - {name: linkedinLabel, component: translation, label: Linkedin label, required: true}
+        list:
+          collapsible: true
+        label: Membres
+        required: true
+  - name: featured-upcoming
+    label: À paraître
+    type: file
+    path: src/content/featured/upcoming.json
+    operations:
+      delete: false
+    fields:
+      - name: fr
+        type: object
+        fields:
+          - {name: label, type: string, label: Libellé, required: true}
+          - {name: date, type: string, label: Date, required: true}
+          - {name: title, type: string, label: Titre, required: true}
+          - {name: description, type: text, label: Description, required: true}
+          - {name: status, type: string, label: Status, required: true}
+        label: Fr
+        required: true
+      - name: ja
+        type: object
+        fields:
+          - {name: label, type: string, label: Libellé, required: true}
+          - {name: date, type: string, label: Date, required: true}
+          - {name: title, type: string, label: Titre, required: true}
+          - {name: description, type: text, label: Description, required: true}
+          - {name: status, type: string, label: Status, required: true}
+        label: Ja
+        required: true
+      - {name: todo, type: string, label: Note interne}
+    description: Les deux autres diapositives reprennent automatiquement les fiches des publications.
+  - name: actions
+    label: Actions
+    type: group
+    items:
+      - name: actions-page
+        label: Page Actions
+        type: file
+        path: src/content/actions/page.json
+        operations:
+          delete: false
+        fields:
+          - {name: kind, type: string, readonly: true, label: Type de fichier, required: true}
+          - {name: title, component: translation, label: Titre, required: true}
+          - name: hero
+            type: object
+            fields:
+              - {name: eyebrow, component: translation, label: Eyebrow, required: true}
+              - {name: title, component: translated-pair, label: Titre, required: true}
+              - {name: description, component: translated-text, label: Description, required: true}
+              - name: photo
+                type: object
+                fields:
+                  - {name: src, type: image, options: {media: action-images}, label: Src, required: true}
+                  - {name: alt, component: translation, label: Texte alternatif, required: true}
+                  - {name: width, type: number, options: {min: 1}, label: Largeur en pixels, required: true}
+                  - {name: height, type: number, options: {min: 1}, label: Hauteur en pixels, required: true}
+                label: Photo
+                required: true
+              - name: statistics
+                type: object
+                fields:
+                  - {name: value, type: string, label: Valeur, required: true}
+                  - {name: label, component: translation, label: Libellé, required: true}
+                list:
+                  collapsible: true
+                label: Chiffres clés
+                required: true
+            label: Hero
+            required: true
+          - name: jump
+            type: object
+            fields:
+              - {name: label, component: translation, label: Libellé, required: true}
+              - name: items
+                type: object
+                fields:
+                  - {name: id, type: string, readonly: true, label: Id, required: true}
+                  - {name: label, component: translation, label: Libellé, required: true}
+                list:
+                  collapsible: true
+                label: Items
+                required: true
+            label: Jump
+            required: true
+          - name: earlier
+            type: object
+            fields:
+              - {name: eyebrow, component: translation, label: Eyebrow, required: true}
+              - {name: title, component: translation, label: Titre, required: true}
+              - {name: note, component: translated-text, label: Note, required: true}
+              - {name: takeawayLabel, component: translation, label: Takeaway label, required: true}
+            label: Earlier
+            required: true
+          - name: links
+            type: object
+            fields:
+              - {name: program, component: translation, label: Program, required: true}
+              - {name: report, component: translation, label: Report, required: true}
+            label: Links
+            required: true
+      - name: actions-osaka-2025
+        label: Osaka 2025
+        type: file
+        path: src/content/actions/osaka-2025.json
+        operations:
+          delete: false
+        fields:
+          - {name: kind, type: string, readonly: true, label: Type de fichier, required: true}
+          - {name: eyebrow, component: translation, label: Eyebrow, required: true}
+          - {name: title, component: translation, label: Titre, required: true}
+          - {name: description, component: translated-text, label: Description, required: true}
+          - {name: topics, component: translated-list, label: Thèmes, required: true}
+          - name: statistics
+            type: object
+            fields:
+              - {name: value, type: string, label: Valeur, required: true}
+              - {name: label, component: translation, label: Libellé, required: true}
+            list:
+              collapsible: true
+            label: Chiffres clés
+            required: true
+          - {name: watermark, type: image, options: {media: action-images}, label: Watermark, required: true}
+          - {name: journalLabel, component: translation, label: Journal label, required: true}
+          - {name: journalAnchor, type: string, label: Journal anchor, required: true}
+      - name: actions-bilan-2024
+        label: Bilan 2024 et sessions
+        type: file
+        path: src/content/actions/bilan-2024.json
+        operations:
+          delete: false
+        fields:
+          - {name: kind, type: string, readonly: true, label: Type de fichier, required: true}
+          - {name: eyebrow, component: translation, label: Eyebrow, required: true}
+          - {name: title, component: translated-pair, label: Titre, required: true}
+          - {name: summary, component: translated-pair, label: Résumé, required: true}
+          - name: statistics
+            type: object
+            fields:
+              - {name: value, type: string, label: Valeur, required: true}
+              - {name: label, component: translation, label: Libellé, required: true}
+            list:
+              collapsible: true
+            label: Chiffres clés
+            required: true
+          - name: opening
+            type: object
+            fields:
+              - {name: label, component: translation, label: Libellé, required: true}
+              - {name: description, component: translated-text, label: Description, required: true}
+            label: Opening
+            required: true
+          - {name: sessionsLabel, component: translation, label: Sessions label, required: true}
+          - {name: speakersLabel, component: translation, label: Speakers label, required: true}
+          - name: sessions
+            type: object
+            fields:
+              - {name: label, component: translation, label: Libellé, required: true}
+              - {name: title, component: translation, label: Titre, required: true}
+              - {name: description, component: translated-text, label: Description, required: true}
+              - name: speakers
+                type: object
+                fields:
+                  - {name: name, type: string, label: Name, required: true}
+                  - {name: role, component: translation, label: Role, required: true}
+                list:
+                  collapsible: true
+                label: Intervenants
+                required: true
+            list:
+              min: 4
+              max: 4
+              collapsible: true
+            label: Sessions
+            required: true
+          - {name: pdf, component: translated-pdf, label: Pdf, required: true}
+          - {name: report, component: translated-pdf, label: Report, required: true}
+      - name: actions-editions
+        label: Éditions précédentes
+        type: file
+        path: src/content/actions/editions.json
+        operations:
+          delete: false
+        fields:
+          - {name: kind, type: string, readonly: true, label: Type de fichier, required: true}
+          - name: items
+            type: object
+            fields:
+              - {name: year, component: translation, label: Year, required: true}
+              - {name: title, component: translation, label: Titre, required: true}
+              - {name: subtitle, component: translation, label: Subtitle, required: true}
+              - {name: statistics, component: translated-list, label: Chiffres clés, required: true}
+              - {name: description, component: translated-text, label: Description, required: true}
+              - name: bullets
+                type: object
+                fields:
+                  - {name: label, component: translation, label: Libellé, required: true}
+                  - {name: description, component: translated-text, label: Description, required: true}
+                list:
+                  collapsible: true
+                label: Bullets
+                required: true
+              - name: link
+                type: select
+                options:
+                  values:
+                    - program
+                    - report
+                label: Document principal
+                required: true
+              - {name: pdf, component: translated-pdf, label: Pdf, required: true}
+              - {name: report, component: translated-pdf, label: Report}
+              - name: takeaway
+                type: object
+                fields:
+                  - {name: title, component: translation, label: Titre, required: true}
+                  - {name: paragraphs, component: translated-list, label: Paragraphes, required: true}
+                label: Enseignements
+                required: true
+              - {name: datePlace, component: translation, label: Date et lieu}
+            list:
+              min: 5
+              max: 5
+              collapsible: true
+            label: Items
+            required: true
+  - name: roadmap
+    label: Feuille de route
+    type: file
+    path: src/content/roadmap.json
+    operations:
+      delete: false
+    fields:
+      - {name: label, component: translation, label: Libellé, required: true}
+      - name: fr
+        type: object
+        fields:
+          - name: heading
+            type: string
+            list:
+              min: 2
+              max: 2
+              collapsible: false
+            label: Titre de section
+            required: true
+          - name: cards
+            type: object
+            fields:
+              - {name: year, type: string, label: Year, required: true}
+              - {name: title, type: string, label: Titre, required: true}
+              - {name: description, type: text, label: Description, required: true}
+              - {name: topics, type: string, list: true, label: Thèmes}
+              - {name: articles, type: string, label: Articles}
+              - {name: partsLabel, type: string, label: Parts label}
+              - name: parts
+                type: object
+                fields:
+                  - {name: title, type: string, label: Titre, required: true}
+                  - {name: description, type: text, label: Description, required: true}
+                list:
+                  collapsible: true
+                label: Parts
+              - {name: method, type: text, label: Method}
+            list:
+              collapsible: true
+            label: Cartes
+            required: true
+          - {name: timelineLabel, type: string, label: Timeline label, required: true}
+          - name: timeline
+            type: object
+            fields:
+              - {name: period, type: string, label: Period, required: true}
+              - {name: label, type: string, label: Libellé, required: true}
+              - {name: highlighted, type: boolean, label: Mettre en avant, required: true}
+            list:
+              collapsible: true
+            label: Chronologie
+            required: true
+        label: Fr
+        required: true
+      - name: ja
+        type: object
+        fields:
+          - name: heading
+            type: string
+            list:
+              min: 2
+              max: 2
+              collapsible: false
+            label: Titre de section
+            required: true
+          - name: cards
+            type: object
+            fields:
+              - {name: year, type: string, label: Year, required: true}
+              - {name: title, type: string, label: Titre, required: true}
+              - {name: description, type: text, label: Description, required: true}
+              - {name: topics, type: string, list: true, label: Thèmes}
+              - {name: articles, type: string, label: Articles}
+              - {name: partsLabel, type: string, label: Parts label}
+              - name: parts
+                type: object
+                fields:
+                  - {name: title, type: string, label: Titre, required: true}
+                  - {name: description, type: text, label: Description, required: true}
+                list:
+                  collapsible: true
+                label: Parts
+              - {name: method, type: text, label: Method}
+            list:
+              collapsible: true
+            label: Cartes
+            required: true
+          - {name: timelineLabel, type: string, label: Timeline label, required: true}
+          - name: timeline
+            type: object
+            fields:
+              - {name: period, type: string, label: Period, required: true}
+              - {name: label, type: string, label: Libellé, required: true}
+              - {name: highlighted, type: boolean, label: Mettre en avant, required: true}
+            list:
+              collapsible: true
+            label: Chronologie
+            required: true
+        label: Ja
+        required: true
+  - name: site-texts
+    label: Textes du site
+    type: group
+    items:
+      - name: site
+        label: Site, navigation et accueil
+        type: file
+        path: src/content/site.json
+        operations:
+          delete: false
+        fields:
+          - {name: name, type: string, label: Name, required: true}
+          - {name: cceName, component: translation, label: Cce name, required: true}
+          - name: navigation
+            type: object
+            fields:
+              - {name: href, type: string, label: Href, required: true}
+              - {name: available, type: boolean, label: Available, required: true}
+              - {name: fr, type: string, label: Fr, required: true}
+              - {name: ja, type: string, label: Ja, required: true}
+            list:
+              collapsible: true
+            label: Navigation
+            required: true
+          - name: languages
+            type: object
+            fields:
+              - {name: locale, type: string, readonly: true, label: Locale, required: true}
+              - {name: label, type: string, label: Libellé, required: true}
+              - {name: name, type: string, label: Name, required: true}
+            list:
+              min: 2
+              max: 2
+              collapsible: true
+            label: Languages
+            required: true
+          - name: labels
+            type: object
+            fields:
+              - {name: menu, component: translation, label: Menu, required: true}
+              - {name: mainMenu, component: translation, label: Main menu, required: true}
+              - {name: language, component: translation, label: Language, required: true}
+            label: Labels
+            required: true
+          - name: hero
+            type: object
+            fields:
+              - name: fr
+                type: object
+                fields:
+                  - {name: eyebrow, type: string, label: Eyebrow, required: true}
+                  - {name: titleBefore, type: string, label: Texte avant le nom MVV, required: true}
+                  - {name: titleAfter, type: string, label: Texte après le nom MVV}
+                  - {name: missionButton, type: string, label: Mission button, required: true}
+                  - {name: publicationsButton, type: string, label: Publications button, required: true}
+                  - name: paragraphs
+                    type: text
+                    list:
+                      min: 2
+                      max: 2
+                      collapsible: false
+                    label: Paragraphes
+                    required: true
+                label: Fr
+                required: true
+              - name: ja
+                type: object
+                fields:
+                  - {name: eyebrow, type: string, label: Eyebrow, required: true}
+                  - {name: titleBefore, type: string, label: Texte avant le nom MVV}
+                  - {name: titleAfter, type: string, label: Texte après le nom MVV, required: true}
+                  - {name: missionButton, type: string, label: Mission button, required: true}
+                  - {name: publicationsButton, type: string, label: Publications button, required: true}
+                  - name: paragraphs
+                    type: text
+                    list:
+                      min: 2
+                      max: 2
+                      collapsible: false
+                    label: Paragraphes
+                    required: true
+                label: Ja
+                required: true
+              - name: covers
+                type: string
+                list:
+                  min: 6
+                  max: 6
+                  collapsible: false
+                label: Couvertures de la mosaïque
+                required: true
+                description: Identifiants des publications, sans .json.
+            label: Hero
+            required: true
+          - {name: footer, component: translated-text, label: Footer, required: true}
+      - name: mission
+        label: Mission
+        type: file
+        path: src/content/mission.json
+        operations:
+          delete: false
+        fields:
+          - {name: label, component: translation, label: Libellé, required: true}
+          - name: fr
+            type: object
+            fields:
+              - name: heading
+                type: string
+                list:
+                  min: 3
+                  max: 3
+                  collapsible: false
+                label: Titre de section
+                required: true
+              - name: paragraphs
+                type: text
+                list:
+                  min: 2
+                  max: 2
+                  collapsible: false
+                label: Paragraphes
+                required: true
+              - name: statistics
+                type: object
+                fields:
+                  - {name: value, type: string, label: Valeur, required: true}
+                  - {name: label, type: string, label: Libellé, required: true}
+                list:
+                  collapsible: true
+                label: Chiffres clés
+                required: true
+              - name: formats
+                type: string
+                list:
+                  min: 2
+                  max: 2
+                  collapsible: false
+                label: Formats
+                required: true
+            label: Fr
+            required: true
+          - name: ja
+            type: object
+            fields:
+              - name: heading
+                type: string
+                list:
+                  min: 3
+                  max: 3
+                  collapsible: false
+                label: Titre de section
+                required: true
+              - name: paragraphs
+                type: text
+                list:
+                  min: 2
+                  max: 2
+                  collapsible: false
+                label: Paragraphes
+                required: true
+              - name: statistics
+                type: object
+                fields:
+                  - {name: value, type: string, label: Valeur, required: true}
+                  - {name: label, type: string, label: Libellé, required: true}
+                list:
+                  collapsible: true
+                label: Chiffres clés
+                required: true
+              - name: formats
+                type: string
+                list:
+                  min: 2
+                  max: 2
+                  collapsible: false
+                label: Formats
+                required: true
+            label: Ja
+            required: true
+      - name: contact
+        label: Contact
+        type: file
+        path: src/content/contact.json
+        operations:
+          delete: false
+        fields:
+          - {name: label, component: translation, label: Libellé, required: true}
+          - {name: heading, component: translation, label: Titre de section, required: true}
+          - {name: description, component: translated-text, label: Description, required: true}
+          - {name: action, component: translation, label: Action, required: true}
+          - {name: email, type: string, label: Email, required: true}
+      - name: publication-ui
+        label: Libellés des publications et du carrousel
+        type: file
+        path: src/content/publication-ui.json
+        operations:
+          delete: false
+        fields:
+          - name: fr
+            type: object
+            fields:
+              - {name: title, type: string, label: Titre, required: true}
+              - name: filters
+                type: object
+                fields:
+                  - {name: all, type: string, label: All, required: true}
+                  - {name: article, type: string, label: Article, required: true}
+                  - {name: revue, type: string, label: Revue, required: true}
+                  - {name: programme, type: string, label: Programme, required: true}
+                label: Filters
+                required: true
+              - name: types
+                type: object
+                fields:
+                  - {name: article, type: string, label: Article, required: true}
+                  - {name: revue, type: string, label: Revue, required: true}
+                  - {name: rapport, type: string, label: Rapport, required: true}
+                  - {name: compilation, type: string, label: Compilation, required: true}
+                  - {name: session, type: string, label: Session, required: true}
+                  - {name: programme, type: string, label: Programme, required: true}
+                label: Types
+                required: true
+              - {name: count, type: string, label: Count, required: true}
+              - {name: countPlural, type: string, label: Count plural, required: true}
+              - {name: years, type: string, label: Years, required: true}
+              - {name: clearYears, type: string, label: Clear years, required: true}
+              - {name: more, type: string, label: More, required: true}
+              - {name: less, type: string, label: Less, required: true}
+              - {name: read, type: string, label: Read, required: true}
+              - {name: readOnline, type: string, label: Read online, required: true}
+              - {name: readOnlineFrench, type: string, label: Read online french, required: true}
+              - {name: readPdf, type: string, label: Read pdf, required: true}
+              - {name: readPdfFrench, type: string, label: Read pdf french, required: true}
+              - {name: readFrench, type: string, label: Read french, required: true}
+              - {name: frenchOnly, type: string, label: French only, required: true}
+              - {name: unavailable, type: string, label: Unavailable, required: true}
+              - {name: pages, type: string, label: Pages, required: true}
+              - {name: languageFr, type: string, label: Language fr, required: true}
+              - {name: languageJa, type: string, label: Language ja, required: true}
+              - {name: pdf, type: string, label: Pdf, required: true}
+              - {name: fine, type: text, label: Fine, required: true}
+              - {name: latest, type: string, label: Latest, required: true}
+              - {name: recent, type: string, label: Recent, required: true}
+              - {name: readArticle, type: string, label: Read article, required: true}
+              - {name: readArticleFrench, type: string, label: Read article french, required: true}
+              - {name: pause, type: string, label: Pause, required: true}
+              - {name: resume, type: string, label: Resume, required: true}
+            label: Fr
+            required: true
+          - name: ja
+            type: object
+            fields:
+              - {name: title, type: string, label: Titre, required: true}
+              - name: filters
+                type: object
+                fields:
+                  - {name: all, type: string, label: All, required: true}
+                  - {name: article, type: string, label: Article, required: true}
+                  - {name: revue, type: string, label: Revue, required: true}
+                  - {name: programme, type: string, label: Programme, required: true}
+                label: Filters
+                required: true
+              - name: types
+                type: object
+                fields:
+                  - {name: article, type: string, label: Article, required: true}
+                  - {name: revue, type: string, label: Revue, required: true}
+                  - {name: rapport, type: string, label: Rapport, required: true}
+                  - {name: compilation, type: string, label: Compilation, required: true}
+                  - {name: session, type: string, label: Session, required: true}
+                  - {name: programme, type: string, label: Programme, required: true}
+                label: Types
+                required: true
+              - {name: count, type: string, label: Count, required: true}
+              - {name: countPlural, type: string, label: Count plural, required: true}
+              - {name: years, type: string, label: Years, required: true}
+              - {name: clearYears, type: string, label: Clear years, required: true}
+              - {name: more, type: string, label: More, required: true}
+              - {name: less, type: string, label: Less, required: true}
+              - {name: read, type: string, label: Read, required: true}
+              - {name: readOnline, type: string, label: Read online, required: true}
+              - {name: readOnlineFrench, type: string, label: Read online french, required: true}
+              - {name: readPdf, type: string, label: Read pdf, required: true}
+              - {name: readPdfFrench, type: string, label: Read pdf french, required: true}
+              - {name: readFrench, type: string, label: Read french, required: true}
+              - {name: frenchOnly, type: string, label: French only, required: true}
+              - {name: unavailable, type: string, label: Unavailable, required: true}
+              - {name: pages, type: string, label: Pages, required: true}
+              - {name: languageFr, type: string, label: Language fr, required: true}
+              - {name: languageJa, type: string, label: Language ja, required: true}
+              - {name: pdf, type: string, label: Pdf, required: true}
+              - {name: fine, type: text, label: Fine, required: true}
+              - {name: latest, type: string, label: Latest, required: true}
+              - {name: recent, type: string, label: Recent, required: true}
+              - {name: readArticle, type: string, label: Read article, required: true}
+              - {name: readArticleFrench, type: string, label: Read article french, required: true}
+              - {name: pause, type: string, label: Pause, required: true}
+              - {name: resume, type: string, label: Resume, required: true}
+            label: Ja
+            required: true
