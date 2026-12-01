@@ -743,6 +743,7 @@ content:
               - {name: readPdfFrench, type: string, label: Read pdf french, required: true}
               - {name: readFrench, type: string, label: Read french, required: true}
               - {name: frenchOnly, type: string, label: French only, required: true}
+              - {name: frenchOnlyPdf, type: string, label: PDF en français uniquement, required: true}
               - {name: unavailable, type: string, label: Unavailable, required: true}
               - {name: pages, type: string, label: Pages, required: true}
               - {name: languageFr, type: string, label: Language fr, required: true}
@@ -794,6 +795,7 @@ content:
               - {name: readPdfFrench, type: string, label: Read pdf french, required: true}
               - {name: readFrench, type: string, label: Read french, required: true}
               - {name: frenchOnly, type: string, label: French only, required: true}
+              - {name: frenchOnlyPdf, type: string, label: PDF en français uniquement, required: true}
               - {name: unavailable, type: string, label: Unavailable, required: true}
               - {name: pages, type: string, label: Pages, required: true}
               - {name: languageFr, type: string, label: Language fr, required: true}

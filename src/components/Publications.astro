@@ -53,6 +53,7 @@ const icons = {
       const publication = data[locale];
       const online = articles.find(({ data }) => data.publication.id === id && data.locale === locale)
         ?? articles.find(({ data }) => data.publication.id === id && data.locale === 'fr');
+      const japaneseOnline = online?.data.locale === 'ja';
       const onlineFrench = locale === 'ja' && online?.data.locale === 'fr';
       const category = data.type === 'article' || data.type === 'programme' ? data.type : 'revue';
 
@@ -72,7 +73,7 @@ const icons = {
             <div class="publication-card-meta">{meta.filter(Boolean).join(' · ')}</div>
             <h3>{publication.title}</h3>
             <p>{publication.description}</p>
-            {frenchOnly && <div class="publication-note">{copy.frenchOnly} · <span lang="fr">{ui.fr.frenchOnly}</span></div>}
+            {frenchOnly && <div class="publication-note">{japaneseOnline ? copy.frenchOnlyPdf : copy.frenchOnly} · <span lang="fr">{japaneseOnline ? ui.fr.frenchOnlyPdf : ui.fr.frenchOnly}</span></div>}
             {online ? (
               <div class="publication-read-options">
                 <a class="publication-read" href={getRelativeLocaleUrl(online.data.locale, `publications/${id}/`)} hreflang={online.data.locale}>{onlineFrench ? copy.readOnlineFrench : copy.readOnline}</a>
