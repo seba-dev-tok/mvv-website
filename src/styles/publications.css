@@ -13,13 +13,13 @@
   padding: 10px 20px;
   background: var(--sand);
   color: var(--deep);
-  font-size: 15px;
+  font-size: 13.2px;
   font-weight: 500;
 }
 
 .publication-chips button:hover { background: var(--pale); }
 .publication-chips button[aria-pressed="true"], .publication-years { background: var(--deep); color: #fff; }
-.publication-years { padding: 6px 14px; font-size: 13px; }
+.publication-years { padding: 6px 14px; font-size: 11.44px; }
 
 .publication-meta-row {
   display: flex;
@@ -28,7 +28,7 @@
   gap: 8px 10px;
   margin-bottom: 22px;
   color: var(--deep);
-  font-size: 15px;
+  font-size: 13.2px;
   font-weight: 600;
 }
 
@@ -67,7 +67,7 @@
   border-radius: 999px;
   background: #184629;
   color: #fff;
-  font-size: 12px;
+  font-size: 10.56px;
   font-weight: 600;
 }
 
@@ -86,25 +86,25 @@
   box-shadow: 0 2px 8px rgb(18 48 27 / 13%);
 }
 
-.publication-cover-year span { font: 600 16px var(--body); }
+.publication-cover-year span { font: 600 14.08px var(--body); }
 
 .publication-body { display: flex; flex: 1; flex-direction: column; padding: 24px 26px 26px; overflow-wrap: anywhere; }
-.publication-card-meta { margin-bottom: 10px; color: #6b6b6b; font-size: 13px; }
-.publication-body h3 { margin: 0 0 10px; font: 500 25px/1.12 var(--heading); }
+.publication-card-meta { margin-bottom: 10px; color: #6b6b6b; font-size: 11.44px; }
+.publication-body h3 { margin: 0 0 10px; font: 500 22px / 1.008 var(--heading); }
 .publication-body h3:lang(ja) { font-family: var(--japanese); }
 .publication-body p {
   display: -webkit-box;
   overflow: hidden;
   margin: 0 0 18px;
   color: #444;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 13.2px;
+  line-height: 1.44;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
 
-.publication-read { align-self: flex-start; margin-top: auto; padding-bottom: 2px; border-bottom: 2px solid var(--green); color: var(--deep); font-size: 14px; font-weight: 600; }
-.publication-note { padding: 10px 14px; margin-bottom: 18px; border-radius: 12px; background: var(--cream); color: #6b3f00; font-size: 13px; line-height: 1.5; font-weight: 600; }
+.publication-read { align-self: flex-start; margin-top: auto; padding-bottom: 2px; border-bottom: 2px solid var(--green); color: var(--deep); font-size: 12.32px; font-weight: 600; }
+.publication-note { padding: 10px 14px; margin-bottom: 18px; border-radius: 12px; background: var(--cream); color: #6b3f00; font-size: 11.44px; line-height: 1.35; font-weight: 600; }
 .publication-more { display: flex; justify-content: center; }
 .publication-more button[hidden] { display: none; }
 .publication-more button:not([hidden]) { margin-top: 40px; }
@@ -112,22 +112,22 @@
 
 @media (width < 760px) {
   .publication-chips:not([hidden]) { gap: 8px; margin-bottom: 24px; }
-  .publication-chips button { padding: 9px 15px; font-size: 14px; }
+  .publication-chips button { padding: 9px 15px; font-size: 12.32px; }
   .publication-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .publication-card { border-radius: 16px; }
   .publication-card:hover { transform: none; }
   .publications:not([data-ready]) [data-mobile-overflow] { display: none; }
   .publication-cover { height: 120px; }
-  .publication-category { top: 7px; left: 7px; max-width: calc(100% - 14px); padding: 4px 8px; font-size: 10px; line-height: 1.2; }
+  .publication-category { top: 7px; left: 7px; max-width: calc(100% - 14px); padding: 4px 8px; font-size: 10px; line-height: 1.08; }
   .publication-cover-year { right: 7px; bottom: 7px; gap: 4px; padding: 4px 7px; }
   .publication-cover-year svg { width: 15px; height: 15px; }
-  .publication-cover-year span { font-size: 12px; }
+  .publication-cover-year span { font-size: 10.56px; }
   .publication-body { padding: 12px 12px 14px; }
-  .publication-card-meta { margin-bottom: 6px; font-size: 11px; }
-  .publication-body h3 { margin-bottom: 8px; font-size: 16px; line-height: 1.2; }
-  .publication-body p { font-size: 13px; margin-bottom: 10px; }
-  .publication-note { margin-bottom: 10px; padding: 7px 9px; font-size: 11px; }
-  .publication-read { font-size: 13px; }
+  .publication-card-meta { margin-bottom: 6px; font-size: 10px; }
+  .publication-body h3 { margin-bottom: 8px; font-size: 14.08px; line-height: 1.08; }
+  .publication-body p { font-size: 11.44px; margin-bottom: 10px; }
+  .publication-note { margin-bottom: 10px; padding: 7px 9px; font-size: 10px; }
+  .publication-read { font-size: 11.44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
