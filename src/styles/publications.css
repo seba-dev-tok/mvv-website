@@ -109,7 +109,6 @@
 .publication-more button[hidden] { display: none; }
 .publication-more button:not([hidden]) { margin-top: 40px; }
 .publication-more button:hover { background: var(--deep); color: #fff; }
-.publication-fine { margin: 22px 0 0; color: #6b6b6b; font-size: 13px; line-height: 1.5; }
 
 @media (width < 760px) {
   .publication-chips:not([hidden]) { gap: 8px; margin-bottom: 24px; }
