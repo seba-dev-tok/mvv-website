@@ -12,6 +12,8 @@
   --pad: 32px;
   --heading: 'Newsreader Variable', Georgia, serif;
   --body: 'Inter Variable', system-ui, sans-serif;
+  --hero-title-size: 72px;
+  --home-copy-size: 19px;
   --font-scale: 1;
   --line-height-scale: 1;
   --japanese: 'Noto Sans JP Variable', sans-serif;
@@ -143,7 +145,7 @@ img { max-width: 100%; }
 .hero h1 {
   margin: 0;
   font-family: var(--heading);
-  font-size: calc(72px * var(--font-scale));
+  font-size: calc(var(--hero-title-size) * var(--font-scale));
   font-weight: 500;
   line-height: max(1, calc(1.02 * var(--line-height-scale)));
   letter-spacing: -.02em;
@@ -151,8 +153,8 @@ img { max-width: 100%; }
 
 .hero h1:lang(ja) { font-family: var(--heading), var(--japanese); }
 .hero h1 em { color: var(--deep); }
-.hero-copy p { max-width: 580px; margin: 0 0 20px; color: #555; font-size: calc(17px * var(--font-scale)); line-height: calc(1.65 * var(--line-height-scale)); }
-.hero-copy .lead { margin-top: 26px; color: #333; font-size: calc(19px * var(--font-scale)); }
+.hero-copy p { max-width: 580px; margin: 0 0 20px; color: #555; font-size: calc(var(--home-copy-size) * var(--font-scale)); line-height: calc(1.65 * var(--line-height-scale)); }
+.hero-copy .lead { margin-top: 26px; color: #333; }
 .hero-actions .btn:hover { background: #245731; }
 .hero-actions .btn.outline:hover { background: var(--deep); color: #fff; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
@@ -283,7 +285,7 @@ img { max-width: 100%; }
 .menu:lang(ja), .footer navbody:lang(ja) { font-family: var(--japanese); }
 
 @media (width < 760px) {
-  :root { --pad: 20px; }
+  :root { --pad: 20px; --hero-title-size: 40px; --home-copy-size: 17px; }
 
   .logos { position: sticky; top: 0; z-index: 5; gap: 8px; padding-block: 10px; border-bottom: 1px solid #ddd6c8; }
   .logos .cce { max-height: 46px; }
@@ -308,9 +310,7 @@ img { max-width: 100%; }
   .menu-item:hover, .menu-item[aria-current] { box-shadow: inset 0 -4px var(--green); }
   .lang-mobile { display: flex; padding-top: 16px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 32px 48px; }
-  .hero h1 { font-size: calc(40px * var(--font-scale)); }
   .eyebrow { margin-bottom: 14px; font-size: calc(12px * var(--font-scale)); letter-spacing: .14em; }
-  .hero-copy .lead { font-size: calc(17px * var(--font-scale)); }
   .arch { order: -1; padding-bottom: 6px; }
   .arch::before { inset: 20px -10px 0 24px; border-radius: 150px 150px 22px 22px; }
   .covers { height: 250px; border-radius: 150px 150px 22px 22px; }
