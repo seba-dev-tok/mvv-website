@@ -14,9 +14,10 @@ interface Props {
   path?: string;
   alternateUrls?: Partial<Record<'fr' | 'ja', string>>;
   title?: string;
+  article?: boolean;
 }
 
-const { locale, path, alternateUrls, title } = Astro.props;
+const { locale, path, alternateUrls, title, article = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -32,7 +33,7 @@ const { locale, path, alternateUrls, title } = Astro.props;
     })}
     <link rel="alternate" hreflang="x-default" href={alternateUrls?.fr ?? getRelativeLocaleUrl('fr', path)} />
   </head>
-  <body>
+  <body class:list={[{ "compact-typography": !article }]}>
     <SiteHeader locale={locale} path={path} alternateUrls={alternateUrls} />
     <main><slot /></main>
     <SiteFooter locale={locale} path={path} />

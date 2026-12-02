@@ -29,7 +29,7 @@ const publication = await getEntry(entry.data.publication);
 const { Content } = await render(entry);
 ---
 
-<SiteLayout locale={locale} path={path} alternateUrls={alternateUrls} title={publication.data[locale].title}>
+<SiteLayout article locale={locale} path={path} alternateUrls={alternateUrls} title={publication.data[locale].title}>
   <article class={`${layout}-article`}>
     <Content />
   </article>

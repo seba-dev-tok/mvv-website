@@ -749,7 +749,6 @@ content:
               - {name: languageFr, type: string, label: Language fr, required: true}
               - {name: languageJa, type: string, label: Language ja, required: true}
               - {name: pdf, type: string, label: Pdf, required: true}
-              - {name: fine, type: text, label: Fine, required: true}
               - {name: latest, type: string, label: Latest, required: true}
               - {name: recent, type: string, label: Recent, required: true}
               - {name: readArticle, type: string, label: Read article, required: true}
@@ -801,7 +800,6 @@ content:
               - {name: languageFr, type: string, label: Language fr, required: true}
               - {name: languageJa, type: string, label: Language ja, required: true}
               - {name: pdf, type: string, label: Pdf, required: true}
-              - {name: fine, type: text, label: Fine, required: true}
               - {name: latest, type: string, label: Latest, required: true}
               - {name: recent, type: string, label: Recent, required: true}
               - {name: readArticle, type: string, label: Read article, required: true}
