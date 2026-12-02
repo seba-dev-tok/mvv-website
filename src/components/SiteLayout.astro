@@ -23,6 +23,7 @@ const { locale, path, alternateUrls, title } = Astro.props;
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · ${site.name}` : site.name}</title>
     {site.languages.map(({ locale }) => {
