@@ -280,14 +280,7 @@ img { max-width: 100%; }
 .footer-copy { max-width: 420px; color: #d6e6cb; font: calc(15px * var(--font-scale)) / calc(1.6 * var(--line-height-scale)) var(--body); }
 .footer-copy:lang(ja) { font-family: var(--japanese); }
 .footer nav { display: grid; gap: 8px; font-family: var(--heading); font-size: calc(18px * var(--font-scale)); }
-.menu:lang(ja), .footer navbody.compact-typography {
-  --font-scale: .88;
-  --line-height-scale: .9;
-  font-size: calc(16px * var(--font-scale));
-  line-height: calc(1.25 * var(--line-height-scale));
-}
-
-body:lang(ja) { font-family: var(--japanese); }
+.menu:lang(ja), .footer navbody:lang(ja) { font-family: var(--japanese); }
 
 @media (width < 760px) {
   :root { --pad: 20px; }
