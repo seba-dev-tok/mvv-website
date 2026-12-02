@@ -14,9 +14,10 @@
 
 .mission-band { background: var(--sand); padding-bottom: 120px; }
 .mission { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 72px; }
-.mission-copy { font: 16.72px / 1.485 var(--body); color: #333; }
+.home-section .mission h2 { font-size: calc(var(--hero-title-size) * var(--font-scale)); }
+.mission-copy { font: calc(var(--home-copy-size) * var(--font-scale)) / 1.485 var(--body); color: #333; }
 .mission-copy p { margin: 0 0 18px; }
-.mission-copy p:last-child { margin: 0; color: #555; font-size: 14.96px; }
+.mission-copy p:last-child { margin: 0; color: #555; }
 
 .stats {
   display: grid;
@@ -149,7 +150,6 @@
   .home-section { padding-top: 56px; scroll-margin-top: 91px; }
   .home-section h2 { font-size: 28.16px; }
   .mission { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .mission-copy { font-size: 14.96px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
   .stat { border-radius: 18px; padding: 20px; }
   .stat b { font-size: 33.44px; }

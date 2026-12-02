@@ -104,9 +104,9 @@
 .actions-edition:nth-of-type(3) .edition-year { background: var(--lime); color: var(--night); }
 .actions-edition:nth-of-type(4) .edition-year { background: var(--green); color: #0f2a17; }
 .actions-edition:nth-of-type(5) .edition-year { background: var(--pale); color: var(--deep); }
-.edition-copy { padding: 26px 30px; }
-.edition-subtitle { margin: 6px 0 14px; color: #6b6b6b; font-size: 12.32px; }
-.edition-copy .actions-tags li { padding: 7px 14px; background: var(--sand); color: var(--deep); font-size: 11.44px; }
+.edition-copy { padding: 26px 30px; font-size: calc(16px * var(--font-scale)); }
+.edition-subtitle { margin: 6px 0 14px; color: #6b6b6b; }
+.edition-copy .actions-tags li { padding: 7px 14px; background: var(--sand); color: var(--deep); font-size: inherit; }
 .edition-copy p { margin: 16px 0; color: #444; line-height: 1.44; }
 .edition-takeaway {
   margin: 18px 0;
@@ -120,7 +120,8 @@
 .edition-takeaway h4:lang(ja) { font-family: var(--japanese); }
 .edition-takeaway p { margin: 0 0 10px; }
 .edition-takeaway p:last-child { margin-bottom: 0; }
-.edition-topics { display: grid; gap: 6px; margin: 0 0 18px; padding-left: 20px; color: #333; font-size: 13.2px; line-height: 1.35; }
+.edition-copy .actions-pdf { font-size: inherit; }
+.edition-topics { display: grid; gap: 6px; margin: 0 0 18px; padding-left: 20px; color: #333; line-height: 1.44; }
 .actions-fine { margin: 22px 0 0; color: #6b6b6b; font-size: 11.44px; line-height: 1.35; }
 
 .actions-section h2:lang(ja), .actions-section h3:lang(ja), .edition-year:lang(ja) { font-family: var(--japanese); }
