@@ -38,6 +38,11 @@
     "recent": "Publié récemment",
     "readArticle": "Lire l’article",
     "readArticleFrench": "Lire l’article (français)",
+    "previousArticle": "Article précédent",
+    "nextArticle": "Article suivant",
+    "articlePosition": "Article {position} sur {total}",
+    "articleNavigation": "Navigation entre les articles",
+    "articleContinuation": "Poursuivre la lecture",
     "pause": "Mettre le carrousel en pause",
     "resume": "Reprendre le défilement du carrousel"
   },
@@ -80,6 +85,11 @@
     "recent": "最近公開",
     "readArticle": "記事を読む",
     "readArticleFrench": "記事を読む（フランス語）",
+    "previousArticle": "前の記事",
+    "nextArticle": "次の記事",
+    "articlePosition": "全{total}記事中の{position}件目",
+    "articleNavigation": "記事ナビゲーション",
+    "articleContinuation": "続けて読む",
     "pause": "カルーセルを一時停止",
     "resume": "カルーセルの自動切り替えを再開"
   }

@@ -1,0 +1,50 @@
+---
+import ui from '../content/publication-ui.json';
+import '../styles/article-navigation.css';
+
+interface Props {
+  locale: 'fr' | 'ja';
+  placement: 'start' | 'end';
+  position: number;
+  total: number;
+  links: { direction: 'prev' | 'next'; href: string; title: string }[];
+}
+
+const { locale, placement, position, total, links } = Astro.props;
+const copy = ui[locale];
+const labels = { prev: copy.previousArticle, next: copy.nextArticle };
+const arrows = { prev: '←', next: '→' };
+const progress = copy.articlePosition.replace('{position}', String(position)).replace('{total}', String(total));
+---
+
+{links.length > 0 && (placement === 'start' ? (
+  <nav class="article-route-nav" aria-label={copy.articleNavigation}>
+    <div class="article-route-inner">
+      <span class="article-position">{progress}</span>
+      <div class="article-route-links">
+        {links.map(({ direction, href, title }) => (
+          <a class="article-route-link" href={href} rel={direction} aria-label={`${labels[direction]} · ${title}`}>
+            {direction === 'prev' && <span aria-hidden="true">{arrows[direction]}</span>}
+            <span class="article-route-label">{labels[direction]}</span>
+            <span class="article-route-title" aria-hidden="true">{title}</span>
+            {direction === 'next' && <span aria-hidden="true">{arrows[direction]}</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+) : (
+  <nav class="article-continuation" id="article-continuation" aria-label={copy.articleContinuation}>
+    <div class="article-continuation-inner">
+      {links.map(({ direction, href, title }) => (
+        <a class="article-continuation-link" href={href} rel={direction}>
+          <span class="article-continuation-arrow" aria-hidden="true">{arrows[direction]}</span>
+          <span>
+            <span class="article-continuation-label">{labels[direction]}</span>
+            <span class="article-continuation-title">{title}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </nav>
+))}
