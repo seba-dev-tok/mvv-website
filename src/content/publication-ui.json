@@ -15,8 +15,6 @@
       "session": "Session",
       "programme": "Programme"
     },
-    "count": "{count} document · langue du site : français",
-    "countPlural": "{count} documents · langue du site : français",
     "years": "Années : 2026 · 2027",
     "clearYears": "Supprimer le filtre Années",
     "more": "Afficher les années précédentes",
@@ -62,8 +60,6 @@
       "session": "セッション",
       "programme": "プログラム"
     },
-    "count": "{count}件 · サイト言語：日本語",
-    "countPlural": "{count}件 · サイト言語：日本語",
     "years": "年：2026 · 2027",
     "clearYears": "年の絞り込みを解除",
     "more": "過去の出版物を表示",

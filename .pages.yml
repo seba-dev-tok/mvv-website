@@ -731,8 +731,6 @@ content:
                   - {name: programme, type: string, label: Programme, required: true}
                 label: Types
                 required: true
-              - {name: count, type: string, label: Count, required: true}
-              - {name: countPlural, type: string, label: Count plural, required: true}
               - {name: years, type: string, label: Years, required: true}
               - {name: clearYears, type: string, label: Clear years, required: true}
               - {name: more, type: string, label: More, required: true}
@@ -787,8 +785,6 @@ content:
                   - {name: programme, type: string, label: Programme, required: true}
                 label: Types
                 required: true
-              - {name: count, type: string, label: Count, required: true}
-              - {name: countPlural, type: string, label: Count plural, required: true}
               - {name: years, type: string, label: Years, required: true}
               - {name: clearYears, type: string, label: Clear years, required: true}
               - {name: more, type: string, label: More, required: true}

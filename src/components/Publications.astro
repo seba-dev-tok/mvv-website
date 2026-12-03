@@ -18,7 +18,6 @@ const publications = (await getCollection('publications'))
   .filter(({ data }) => locale === 'ja' || data.pdf_fr)
   .sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
 const articles = await getCollection('articles');
-const initialCount = Math.min(desktopPageSize, publications.length);
 const icons = {
   article: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4',
   revue: 'M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6M8 11h6',
@@ -34,14 +33,9 @@ const icons = {
       <button type="button" data-type={type} aria-pressed={type === 'all'}>{label}</button>
     ))}
   </div>
-  <div class="publication-meta-row">
-    <span role="status" data-count data-single={copy.count} data-plural={copy.countPlural}>
-      {(initialCount === 1 ? copy.count : copy.countPlural).replace('{count}', String(initialCount))}
-    </span>
-    <button class="publication-years" type="button" aria-label={copy.clearYears} hidden>
-      {copy.years} <span aria-hidden="true">✕</span>
-    </button>
-  </div>
+  <button class="publication-years" type="button" aria-label={copy.clearYears} hidden>
+    {copy.years} <span aria-hidden="true">✕</span>
+  </button>
   <div class="publication-grid" id="publication-grid">
     {publications.map(({ data, id }, index) => {
       const japanese = locale === 'ja' && Boolean(data.pdf_ja);
@@ -101,7 +95,6 @@ const icons = {
     const chips = section.querySelector<HTMLElement>('.publication-chips')!;
     const filters = [...chips.querySelectorAll<HTMLButtonElement>('[data-type]')];
     const years = section.querySelector<HTMLButtonElement>('.publication-years')!;
-    const count = section.querySelector<HTMLElement>('[data-count]')!;
     const more = section.querySelector<HTMLButtonElement>('.publication-more button')!;
     const cards = [...section.querySelectorAll<HTMLElement>('.publication-card')];
     const mobile = matchMedia('(width < 760px)');
@@ -128,8 +121,6 @@ const icons = {
       more.hidden = matches.length <= pageSize;
       more.setAttribute('aria-expanded', String(expanded));
       more.textContent = (expanded ? more.dataset.less : more.dataset.more) ?? '';
-      const template = visible.size === 1 ? count.dataset.single : count.dataset.plural;
-      count.textContent = template?.replace('{count}', String(visible.size)) ?? '';
     };
 
     const syncFilters = () => {
