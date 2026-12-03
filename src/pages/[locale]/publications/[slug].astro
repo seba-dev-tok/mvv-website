@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import ArticleNavigation from '../../../components/ArticleNavigation.astro';
 import SiteLayout from '../../../components/SiteLayout.astro';
 import '../../../styles/city-article.css';
 import '../../../styles/energy-article.css';
@@ -8,9 +9,13 @@ import '../../../styles/article-portraits.css';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
+  const publications = await Promise.all(articles.map(async (entry) => ({
+    entry,
+    publication: await getEntry(entry.data.publication),
+  })));
 
-  return articles.map((entry) => {
-    const { publication, locale } = entry.data;
+  return publications.map(({ entry, publication }) => {
+    const { locale } = entry.data;
     const path = `publications/${publication.id}/`;
     const alternateUrls = {
       fr: getRelativeLocaleUrl('fr', path),
@@ -18,21 +23,42 @@ export async function getStaticPaths() {
         ? getRelativeLocaleUrl('ja', path)
         : `${getRelativeLocaleUrl('ja')}#publications`,
     };
+    const readingOrder = publications
+      .filter(({ entry }) => entry.data.locale === locale)
+      .map(({ publication }) => publication)
+      .sort((a, b) =>
+        a.data.year - b.data.year ||
+        (a.data.publishedMonth ?? 0) - (b.data.publishedMonth ?? 0) ||
+        b.data.order - a.data.order ||
+        a.id.localeCompare(b.id)
+      );
+    const index = readingOrder.findIndex(({ id }) => id === publication.id);
+    const neighbors = [
+      { direction: 'prev' as const, publication: readingOrder[index - 1] },
+      { direction: 'next' as const, publication: readingOrder[index + 1] },
+    ];
+    const links = neighbors.flatMap(({ direction, publication }) => publication ? [{
+      direction,
+      href: getRelativeLocaleUrl(locale, `publications/${publication.id}/`),
+      title: publication.data[locale].title,
+    }] : []);
+    const navigation = { locale, links, position: index + 1, total: readingOrder.length };
 
-    return { params: { locale, slug: publication.id }, props: { entry, path, alternateUrls } };
+    return { params: { locale, slug: publication.id }, props: { entry, path, alternateUrls, publication, navigation } };
   });
 }
 
-const { entry, path, alternateUrls } = Astro.props;
+const { entry, path, alternateUrls, publication, navigation } = Astro.props;
 const { locale, layout } = entry.data;
-const publication = await getEntry(entry.data.publication);
 const { Content } = await render(entry);
 ---
 
 <SiteLayout article locale={locale} path={path} alternateUrls={alternateUrls} title={publication.data[locale].title}>
+  <ArticleNavigation {...navigation} placement="start" />
   <article class={`${layout}-article`}>
     <Content />
   </article>
+  <ArticleNavigation {...navigation} placement="end" />
 </SiteLayout>
 
 <script>

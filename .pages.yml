@@ -754,6 +754,11 @@ content:
               - {name: recent, type: string, label: Recent, required: true}
               - {name: readArticle, type: string, label: Read article, required: true}
               - {name: readArticleFrench, type: string, label: Read article french, required: true}
+              - {name: previousArticle, type: string, label: Article précédent, required: true}
+              - {name: nextArticle, type: string, label: Article suivant, required: true}
+              - {name: articlePosition, type: string, label: Position dans la série, required: true}
+              - {name: articleNavigation, type: string, label: Navigation entre les articles, required: true}
+              - {name: articleContinuation, type: string, label: Poursuivre la lecture, required: true}
               - {name: pause, type: string, label: Pause, required: true}
               - {name: resume, type: string, label: Resume, required: true}
             label: Fr
@@ -805,6 +810,11 @@ content:
               - {name: recent, type: string, label: Recent, required: true}
               - {name: readArticle, type: string, label: Read article, required: true}
               - {name: readArticleFrench, type: string, label: Read article french, required: true}
+              - {name: previousArticle, type: string, label: Article précédent, required: true}
+              - {name: nextArticle, type: string, label: Article suivant, required: true}
+              - {name: articlePosition, type: string, label: Position dans la série, required: true}
+              - {name: articleNavigation, type: string, label: Navigation entre les articles, required: true}
+              - {name: articleContinuation, type: string, label: Poursuivre la lecture, required: true}
               - {name: pause, type: string, label: Pause, required: true}
               - {name: resume, type: string, label: Resume, required: true}
             label: Ja
