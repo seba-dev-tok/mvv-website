@@ -6,6 +6,7 @@ const text = z.string().trim().min(1);
 const order = z.number().int().nonnegative();
 const localized = <Schema extends z.ZodType>(schema: Schema) => ({ fr: schema, ja: schema });
 
+const cover = z.string().regex(/^\/images\/covers\/[^/]+\.(avif|webp|png|jpe?g)$/i).nullable().default(null);
 const pdfPath = z.string().regex(/^\/pdf\/[^/]+\.pdf$/i);
 const pdf = pdfPath.nullable().default(null);
 const pages = z.number().int().positive().nullable().default(null);
@@ -22,7 +23,7 @@ const publications = defineCollection({
     pdf_ja: pdf,
     pages_fr: pages,
     pages_ja: pages,
-    cover: z.string().regex(/^\/images\/covers\/[^/]+\.(avif|webp|png|jpe?g)$/i).nullable().default(null),
+    cover,
     cover_source_url: z.url().nullable().default(null),
     todo: text.optional(),
   }),
@@ -115,6 +116,7 @@ const articles = defineCollection({
     publication: reference('publications'),
     locale: z.enum(['fr', 'ja']),
     layout: z.enum(['city', 'energy']),
+    cardCover: cover,
   }),
 });
 
