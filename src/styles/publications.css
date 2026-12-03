@@ -19,18 +19,7 @@
 
 .publication-chips button:hover { background: var(--pale); }
 .publication-chips button[aria-pressed="true"], .publication-years { background: var(--deep); color: #fff; }
-.publication-years { padding: 6px 14px; font-size: 11.44px; }
-
-.publication-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  margin-bottom: 22px;
-  color: var(--deep);
-  font-size: 13.2px;
-  font-weight: 600;
-}
+.publication-years { margin-bottom: 22px; padding: 6px 14px; font-size: 11.44px; }
 
 .publication-grid {
   display: grid;
