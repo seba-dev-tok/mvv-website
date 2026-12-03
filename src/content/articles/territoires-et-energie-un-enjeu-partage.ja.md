@@ -2,6 +2,7 @@
 publication: territoires-et-energie-un-enjeu-partage
 locale: ja
 layout: energy
+cardCover: /images/covers/territoires-et-energie-un-enjeu-partage-html-ja.webp
 ---
 
 <div class="article-hero"><div class="wrap article-hero-grid"><div><a href="/ja/#publications" class="article-back">← 出版物</a><div class="eyebrow"><time datetime="2026-08">2026年8月</time> · 記事1 · フランス貿易顧問（CCE）日本委員会 MVV</div><h1>地域とエネルギー、<em>共に取り組む課題</em></h1><p class="dek">日本でも、フランスでも、エネルギーは単なるキロワットの問題ではない。それは一つの約束、すなわち安定と快適さ、そして未来への信頼の約束である。</p></div><aside class="experts"><p class="eyebrow">エネルギーをめぐる二つの視点</p><div class="expert"><img class="portrait" src="/images/articles/territoires-et-energie-un-enjeu-partage/isabelle-senghor.webp" width="200" height="200" alt="" decoding="async" loading="lazy"><div><strong>イザベル・センゴール</strong><span>EDF 日本・韓国代表事務所長</span></div></div><div class="expert"><img class="portrait" src="/images/articles/territoires-et-energie-un-enjeu-partage/bruno-gaussorgues.webp" width="301" height="370" alt="" decoding="async" loading="lazy"><div><strong>ブリュノ・ゴソルグ</strong><span>ソシエテ・ジェネラル カントリーヘッド</span></div></div></aside></div></div>

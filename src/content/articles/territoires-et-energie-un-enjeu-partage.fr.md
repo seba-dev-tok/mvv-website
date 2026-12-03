@@ -2,6 +2,7 @@
 publication: territoires-et-energie-un-enjeu-partage
 locale: fr
 layout: energy
+cardCover: /images/covers/territoires-et-energie-un-enjeu-partage-html-fr.webp
 ---
 
 <div class="article-hero"><div class="wrap article-hero-grid"><div><a href="/fr/#publications" class="article-back">← Publications</a><div class="eyebrow"><time datetime="2026-08">Août 2026</time> – ARTICLE 1 · Comité Mieux Vivre en Ville, CCE Japon</div><h1>Territoires et énergie, <em>un enjeu partagé</em></h1><p class="dek">Au Japon comme en France, l’énergie n’est pas qu’une affaire de kilowatts. Elle est une promesse : celle de la stabilité, du confort et de la confiance dans l’avenir.</p></div><aside class="experts"><p class="eyebrow">Deux regards sur l’énergie</p><div class="expert"><img class="portrait" src="/images/articles/territoires-et-energie-un-enjeu-partage/isabelle-senghor.webp" width="200" height="200" alt="" decoding="async" loading="lazy"><div><strong>Isabelle Senghor</strong><span>Directrice  du  bureau  de Représentation d'EDF au Japon et en Corée</span></div></div><div class="expert"><img class="portrait" src="/images/articles/territoires-et-energie-un-enjeu-partage/bruno-gaussorgues.webp" width="301" height="370" alt="" decoding="async" loading="lazy"><div><strong>Bruno Gaussorgues</strong><span>Responsable Pays pour le Groupe Société Générale</span></div></div></aside></div></div>

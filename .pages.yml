@@ -157,6 +157,7 @@ content:
         required: true
       - {name: locale, type: select, options: {values: [fr, ja]}, label: Langue, required: true}
       - {name: layout, type: select, options: {values: [city, energy]}, label: Gabarit, required: true}
+      - {name: cardCover, type: image, options: {media: covers}, label: Vignette dans les publications}
       - {name: body, type: code, label: Corps HTML, options: {format: html}, required: true}
   - name: committee
     label: Comité de pilotage
