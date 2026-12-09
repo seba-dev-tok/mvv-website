@@ -2,7 +2,8 @@
 publication: la-ville-de-demain-au-japon
 locale: fr
 layout: city
-cardCover: /images/covers/la-ville-de-demain-au-japon-html-fr.webp
+cardCover: /images/covers/city-digital-twin.webp
+cardCoverFit: cover
 ---
 
 <header class="city-hero">

@@ -117,6 +117,7 @@ const articles = defineCollection({
     locale: z.enum(['fr', 'ja']),
     layout: z.enum(['city', 'energy']),
     cardCover: cover,
+    cardCoverFit: z.enum(['contain', 'cover']).default('contain'),
   }),
 });
 
