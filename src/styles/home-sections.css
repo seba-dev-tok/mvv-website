@@ -61,7 +61,7 @@
   padding: 5px 12px;
   border-radius: 999px;
   background: var(--pale);
-  color: var(--night);
+  color: var(--ink);
   font-size: 10.56px;
   font-weight: 600;
 }
@@ -70,7 +70,7 @@
 .roadmap-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; font-family: var(--body); }
 .roadmap-card { padding: 38px; border-radius: 28px; background: var(--sand); }
 .roadmap-card:nth-child(2) { background: var(--deep); color: #fff; }
-.roadmap-card:last-child { grid-column: 1 / -1; background: var(--pale); color: var(--night); }
+.roadmap-card:last-child { grid-column: 1 / -1; background: var(--pale); color: var(--ink); }
 .roadmap-period { color: var(--deep); font: 500 52.8px / 1 var(--heading); }
 .roadmap-card:nth-child(2) .roadmap-period { color: inherit; }
 .roadmap-card:last-child .roadmap-period { font-size: 42.24px; }

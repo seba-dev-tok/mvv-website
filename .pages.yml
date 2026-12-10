@@ -736,12 +736,11 @@ content:
               - {name: clearYears, type: string, label: Clear years, required: true}
               - {name: more, type: string, label: More, required: true}
               - {name: less, type: string, label: Less, required: true}
-              - {name: read, type: string, label: Read, required: true}
               - {name: readOnline, type: string, label: Read online, required: true}
               - {name: readOnlineFrench, type: string, label: Read online french, required: true}
               - {name: readPdf, type: string, label: Read pdf, required: true}
+              - {name: initiative2026, type: string, label: Initiative des articles 2026, required: true}
               - {name: readPdfFrench, type: string, label: Read pdf french, required: true}
-              - {name: readFrench, type: string, label: Read french, required: true}
               - {name: frenchOnly, type: string, label: French only, required: true}
               - {name: frenchOnlyPdf, type: string, label: PDF en français uniquement, required: true}
               - {name: unavailable, type: string, label: Unavailable, required: true}
@@ -790,12 +789,10 @@ content:
               - {name: clearYears, type: string, label: Clear years, required: true}
               - {name: more, type: string, label: More, required: true}
               - {name: less, type: string, label: Less, required: true}
-              - {name: read, type: string, label: Read, required: true}
               - {name: readOnline, type: string, label: Read online, required: true}
               - {name: readOnlineFrench, type: string, label: Read online french, required: true}
               - {name: readPdf, type: string, label: Read pdf, required: true}
               - {name: readPdfFrench, type: string, label: Read pdf french, required: true}
-              - {name: readFrench, type: string, label: Read french, required: true}
               - {name: frenchOnly, type: string, label: French only, required: true}
               - {name: frenchOnlyPdf, type: string, label: PDF en français uniquement, required: true}
               - {name: unavailable, type: string, label: Unavailable, required: true}

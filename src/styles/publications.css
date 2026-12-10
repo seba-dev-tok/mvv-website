@@ -56,7 +56,7 @@
   max-width: calc(100% - 24px);
   padding: 6px 12px;
   border-radius: 999px;
-  background: #184629;
+  background: var(--deep);
   color: #fff;
   font-size: 10.56px;
   font-weight: 600;
@@ -73,8 +73,8 @@
   border: 1px solid #d9e5db;
   border-radius: 11px;
   background: #fff;
-  color: #184629;
-  box-shadow: 0 2px 8px rgb(18 48 27 / 13%);
+  color: var(--deep);
+  box-shadow: 0 2px 8px rgb(47 107 62 / 13%);
 }
 
 .publication-cover-year span { font: 600 14.08px var(--body); }
@@ -137,4 +137,37 @@
 .publication-read-options .publication-read {
   margin-top: 0;
   min-width: 0;
+}
+
+.article-title-label {
+  position: absolute;
+  top: 44px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: var(--deep);
+  color: #fff;
+  font: 600 16px / 1.18 var(--heading);
+  overflow-wrap: anywhere;
+}
+.article-title-label:lang(ja) { font: 650 13px / 1.32 var(--japanese); }
+.publication-body .article-initiative {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font: 700 15px / 1.32 var(--body);
+  display: block;
+}
+
+.publication-card.pdf-card { position: relative; }
+.pdf-card-link::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+.pdf-card:focus-within { outline: 2px solid var(--deep); outline-offset: 3px; }
+.pdf-card:hover .pdf-card-link { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (width < 760px) {
+  .with-title-label .publication-cover { height: 172px; }
+  .article-title-label { top: 29px; left: 7px; max-width: calc(100% - 14px); padding: 7px 8px; border-radius: 9px; font-size: 12px; }
+  .article-title-label:lang(ja) { font-size: 11px; }
+  .publication-body .article-initiative { font-size: 12px; margin-bottom: 7px; }
 }
