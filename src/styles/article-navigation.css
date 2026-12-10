@@ -27,7 +27,7 @@
 }
 .article-continuation-link:hover { background: #e5eee0; border-color: #9fb6a0; }
 .article-continuation-label { display: block; margin-bottom: 5px; font-size: .8125rem; font-weight: 650; }
-.article-continuation-title { display: block; overflow-wrap: anywhere; color: var(--night); font: 600 clamp(1.2rem, 2.2vw, 1.65rem) / 1.17 var(--heading); }
+.article-continuation-title { display: block; overflow-wrap: anywhere; color: var(--deep); font: 600 clamp(1.2rem, 2.2vw, 1.65rem) / 1.17 var(--heading); }
 .article-continuation-title:lang(ja) { font-family: var(--japanese); }
 .article-continuation-arrow { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border: 1px solid #c0d1bf; border-radius: 50%; font-size: 19px; }
 .article-continuation-link[rel="next"] .article-continuation-arrow { order: 1; margin-inline-start: auto; }

@@ -101,8 +101,8 @@
 }
 .edition-year { display: grid; place-items: center; min-height: 150px; padding-inline: 12px; border-radius: 20px; background: var(--deep); color: #fff; font: 33.44px var(--heading); white-space: nowrap; }
 .actions-edition:nth-of-type(2) .edition-year { background: var(--mid); }
-.actions-edition:nth-of-type(3) .edition-year { background: var(--lime); color: var(--night); }
-.actions-edition:nth-of-type(4) .edition-year { background: var(--green); color: #0f2a17; }
+.actions-edition:nth-of-type(3) .edition-year { background: var(--lime); color: var(--ink); }
+.actions-edition:nth-of-type(4) .edition-year { background: var(--green); color: var(--ink); }
 .actions-edition:nth-of-type(5) .edition-year { background: var(--pale); color: var(--deep); }
 .edition-copy { padding: 26px 30px; font-size: calc(16px * var(--font-scale)); }
 .edition-subtitle { margin: 6px 0 14px; color: #6b6b6b; }

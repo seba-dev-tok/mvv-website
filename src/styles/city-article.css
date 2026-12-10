@@ -39,11 +39,12 @@
     gap: 10px 24px;
     padding: 16px 22px;
     border-radius: 18px;
-    background: var(--night);
+    background: var(--deep);
     color: white;
   }
   .experts > .eyebrow { grid-column: 1 / -1; }
-  .experts .eyebrow, .experts p { color: #d5e5cc; }
+  .experts .eyebrow { color: #fff; }
+  .experts p { color: #d5e5cc; }
   .expert { display: grid; grid-template-columns: var(--portrait-size) minmax(0, 1fr); align-items: center; gap: 16px; }
   .expert h2 { font: 600 22px/1.1 var(--heading); margin-bottom: 4px; }
   .expert p { font-size: .875rem; margin-top: .2em; }
@@ -82,7 +83,7 @@
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .gallery img { aspect-ratio: 4 / 3; object-fit: contain; background: var(--sand); }
   .end { margin-top: 20px; background: var(--sand); }
-  .youth { background: var(--night); color: white; }
+  .youth { background: var(--deep); color: white; }
   .bylines { padding: 14px 0 0; margin: 16px 0 0; border-top: 1px solid #ffffff40; list-style: none; font-weight: 650; }
   .end ol { padding-inline-start: 1.3em; margin: 0; }
   .end li + li { margin-top: 7px; }
