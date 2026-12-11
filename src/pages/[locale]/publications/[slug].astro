@@ -6,6 +6,7 @@ import SiteLayout from '../../../components/SiteLayout.astro';
 import '../../../styles/city-article.css';
 import '../../../styles/energy-article.css';
 import '../../../styles/article-portraits.css';
+import '../../../styles/article-typography.css';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -55,7 +56,7 @@ const { Content } = await render(entry);
 
 <SiteLayout article locale={locale} path={path} alternateUrls={alternateUrls} title={publication.data[locale].title}>
   <ArticleNavigation {...navigation} placement="start" />
-  <article class={`${layout}-article`}>
+  <article class={`editorial-article ${layout}-article`}>
     <Content />
   </article>
   <ArticleNavigation {...navigation} placement="end" />

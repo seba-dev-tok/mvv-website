@@ -1,0 +1,42 @@
+.editorial-article:lang(ja) { font-family: var(--japanese); }
+
+.editorial-article h1 {
+  font-size: clamp(39px, 4.6vw, 62px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.editorial-article :is(.chapter, .end) > h2 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.14;
+}
+
+.editorial-article blockquote {
+  font-size: 22px;
+  font-weight: 550;
+  line-height: 1.22;
+}
+
+.editorial-article :is(.contents, .toc) a { font-size: 14px; }
+.editorial-article .expert :is(h2, strong) {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.editorial-article .expert :is(p, span) {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.editorial-article figcaption { font-size: 14px; }
+
+@media (width <= 760px) {
+  .editorial-article h1 {
+    font-size: clamp(32px, 6vw, 39px);
+    line-height: 1.08;
+  }
+  .editorial-article :is(.chapter, .end) > h2 { font-size: 24px; }
+  .editorial-article blockquote { font-size: 20px; }
+}
