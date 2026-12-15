@@ -81,8 +81,8 @@
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .gallery img { aspect-ratio: 4 / 3; object-fit: contain; background: var(--sand); }
   .end { margin-top: 20px; background: var(--sand); }
-  .youth { background: var(--deep); color: white; }
-  .bylines { padding: 14px 0 0; margin: 16px 0 0; border-top: 1px solid #ffffff40; list-style: none; font-weight: 650; }
+  .youth { background: #edf3e9; border: 1px solid #c7d9be; border-left: 4px solid var(--deep); }
+  .bylines { padding: 14px 0 0; margin: 16px 0 0; border-top: 1px solid #c7d9be; list-style: none; font-weight: 650; }
   .end ol { padding-inline-start: 1.3em; margin: 0; }
   .end li + li { margin-top: 7px; }
   .interview-pair {
