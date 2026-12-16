@@ -2,16 +2,15 @@
   "fr": {
     "label": "À paraître",
     "date": "Janvier 2027",
-    "title": "Financer les infrastructures des villes intelligentes",
-    "description": "Un article sur le financement des infrastructures des Smart Cities.",
+    "title": "Le Japon, un marché qui se construit dans la durée",
+    "description": "Veolia explique comment la confiance avec les collectivités se construit au fil des projets.",
     "status": "Bientôt disponible"
   },
   "ja": {
     "label": "刊行予定",
     "date": "2027年1月",
-    "title": "スマートシティのインフラ整備に向けた資金調達",
-    "description": "スマートシティのインフラ整備に必要な資金の調達について取り上げます。",
+    "title": "日本市場は時間をかけて築くもの",
+    "description": "ヴェオリアが、事業を通じて自治体との信頼関係を築く過程を紹介します。",
     "status": "近日公開"
-  },
-  "todo": "TODO: Confirm the upcoming article title and description."
+  }
 }
