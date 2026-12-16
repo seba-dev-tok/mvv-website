@@ -10,7 +10,7 @@ cardCoverFit: cover
   <div class="wrap article-hero-grid">
     <div>
       <a href="/ja/#publications" class="article-back">← 刊行物</a>
-      <p class="eyebrow">第3回 · Mieux Vivre en Ville 委員会 · CCE Japon</p>
+      <p class="eyebrow">2026年12月 · 第3回 · Mieux Vivre en Ville 委員会 · CCE Japon</p>
       <h1>転換期の日本を<em>支える金融</em></h1>
       <p class="dek">2026年に私たちが経験した猛暑や地政学的な緊張は、変化が急速に進む時代の到来を告げています。その背景には、気候変動への適応が急務となっていることと、世界のつながりが深まるにつれて相互依存が強まっていることがあります。こうした状況の中、日本は環境面に加え、人口動態や社会の面でも転換期を迎えようとしています。インフレの再来は金融面にも変化をもたらしています。今回は、東京でクレディ・アグリコル・グループの日本代表を務めるベンジャマン・ランベール氏に、確かな基盤を生かしながら、より持続可能な未来に向けて変わりつつある日本について聞きました。</p>
     </div>

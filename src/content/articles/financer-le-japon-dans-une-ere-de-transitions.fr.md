@@ -10,7 +10,7 @@ cardCoverFit: cover
   <div class="wrap article-hero-grid">
     <div>
       <a href="/fr/#publications" class="article-back">← Publications</a>
-      <p class="eyebrow">Article 3 · Comité Mieux Vivre en Ville, CCE Japon</p>
+      <p class="eyebrow">Décembre 2026 · Article 3 · Comité Mieux Vivre en Ville, CCE Japon</p>
       <h1>Financer le Japon <em>dans une Ère de Transitions</em></h1>
       <p class="dek">Comme l'année 2026 nous l'a démontré les fortes chaleurs climatiques comme les tensions géopolitiques annoncent notre entrée dans une période de changements rapides, portée autant par les besoins pressants d'adaptation au changement climatique que par l'interdépendance d'un monde de plus en plus connecté. C'est dans ce contexte mouvant que le Japon s'apprête à vivre non pas une, mais plusieurs transitions : écologique, mais aussi démographique et sociale, voire financière avec le retour de l'inflation. Nous avons rencontré Benjamin Lamberg, Senior Country Officer du Groupe Crédit Agricole à Tokyo, qui nous raconte un Japon en mouvement, se réinventant grâce à ses bases solides pour un avenir plus durable.</p>
     </div>
