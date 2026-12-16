@@ -1,0 +1,18 @@
+{
+  "year": 2027,
+  "type": "article",
+  "order": 0,
+  "fr": {
+    "title": "Financer le Japon dans une Ère de Transitions",
+    "description": "Avec Benjamin Lamberg, Crédit Agricole, un regard sur la finance de transition et l’adaptation climatique des villes japonaises."
+  },
+  "ja": {
+    "title": "転換期の日本を支える金融",
+    "description": "クレディ・アグリコルのバンジャマン・ランベール氏に、日本の移行金融と都市の気候変動適応について聞きました。"
+  },
+  "pdf_fr": "/pdf/financer-le-japon.pdf",
+  "pages_fr": 4,
+  "cover": "/images/covers/financer-littoral.webp",
+  "pdf_ja": "/pdf/financer-le-japon-ja.pdf",
+  "pages_ja": 4
+}

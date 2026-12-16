@@ -53,4 +53,8 @@ blockquote{margin:22px 0;padding:12px 22px;border-left:4px solid var(--green);co
   .content-grid .chapter > :is(h2,h3){font-size:24px}
   .content-grid blockquote{font-size:20px}
 }
+
+.finance-figure { margin: 24px 0; }
+.finance-figure img { display: block; width: 100%; }
+.finance-figure figcaption { padding: 10px 16px; color: #526053; }
 }
